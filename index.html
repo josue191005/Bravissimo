@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BRAVISSIMO | Heladería Artesanal & Café</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Fredoka:wght@400;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* --- TEMA WHITE CLEAN (Blanco y Minimalista) --- */
+            --bg-body: #F9FAFB;       /* Gris muy claro, casi blanco */
+            --bg-card: #FFFFFF;       /* Blanco puro */
+            --bg-nav: rgba(255, 255, 255, 0.95);
+            
+            --primary: #FF9F1C;       /* Naranja Marca */
+            --secondary: #2EC4B6;     /* Celeste Marca */
+            
+            --text-main: #1F2937;     /* Texto oscuro para contraste en fondo blanco */
+            --text-muted: #6B7280;    /* Gris medio */
+            
+            --shadow: 0 4px 20px rgba(0,0,0,0.06); /* Sombra suave */
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            padding-bottom: 120px;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--text-main); }
+        .brand-font { font-family: 'Fredoka', sans-serif; }
+
+        /* --- ANIMACIONES SCROLL (Bidireccional) --- */
+        .reveal { 
+            opacity: 0; 
+            transform: translateY(50px); 
+            transition: all 0.6s ease-out; 
+        }
+        .reveal.active { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: var(--bg-nav); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 0.8rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+        }
+        
+        .container { width: 92%; max-width: 1200px; margin: 0 auto; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo { 
+            font-family: 'Fredoka', sans-serif; 
+            font-size: 1.6rem; 
+            font-weight: 600; 
+            color: var(--secondary); 
+            text-decoration: none; 
+            letter-spacing: 1px;
+        }
+        .logo span { color: var(--primary); }
+
+        .hamburger { display: none; font-size: 1.5rem; cursor: pointer; color: var(--text-main); transition: 0.3s; }
+        .hamburger:hover { color: var(--primary); }
+        
+        .nav-menu { display: flex; gap: 2rem; list-style: none; }
+        .nav-link { 
+            color: var(--text-main); text-decoration: none; font-weight: 600; 
+            font-size: 1rem; transition: var(--transition); position: relative; 
+        }
+        .nav-link:hover { color: var(--secondary); }
+
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-menu {
+                position: absolute; top: 100%; left: 0; width: 100%;
+                background: white; flex-direction: column; align-items: center;
+                padding: 0; max-height: 0; overflow: hidden;
+                transition: max-height 0.4s ease; 
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+            .nav-menu.open { max-height: 400px; }
+            .nav-link { display: block; padding: 1.5rem; width: 100%; text-align: center; }
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 85vh; min-height: 500px;
+            /* Overlay blanco translúcido para que resalte el texto negro si se desea, o texto blanco con sombra */
+            background: linear-gradient(to right, rgba(0,0,0,0.4), rgba(0,0,0,0.1)), 
+                        url('https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            background-attachment: fixed;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative;
+        }
+        
+        .hero-content { max-width: 800px; padding: 20px; z-index: 1; }
+        .hero-badge {
+            background: var(--secondary); color: white; padding: 5px 15px; border-radius: 50px;
+            font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;
+            margin-bottom: 15px; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        /* Texto en Hero se mantiene blanco para contraste con la foto */
+        .hero h1 { 
+            font-size: 3.5rem; line-height: 1.1; margin-bottom: 1rem; 
+            color: white; text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .hero p { font-size: 1.2rem; color: #f0f0f0; margin-bottom: 2rem; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        
+        .btn-hero {
+            background: var(--primary);
+            color: white; padding: 1rem 3rem; border-radius: 50px;
+            font-weight: 800; font-size: 1.1rem; box-shadow: 0 10px 25px rgba(255, 159, 28, 0.4);
+            text-decoration: none; display: inline-block; transition: 0.3s;
+        }
+        .btn-hero:hover { transform: translateY(-5px) scale(1.05); background: #e68a00; }
+
+        /* --- FAVORITOS --- */
+        .favorites { padding: 4rem 0; background: white; }
+        .fav-scroll { 
+            display: flex; gap: 1.5rem; overflow-x: auto; padding: 1rem 5px 2rem 5px; 
+            scrollbar-width: none; scroll-behavior: smooth;
+        }
+        .fav-scroll::-webkit-scrollbar { display: none; }
+        
+        .fav-card {
+            min-width: 280px; background: var(--bg-card);
+            border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow); border: 1px solid #f0f0f0;
+            transition: var(--transition); cursor: pointer;
+        }
+        .fav-card:hover { transform: translateY(-10px); border-color: var(--secondary); }
+        .fav-img { width: 100%; height: 220px; object-fit: cover; }
+        
+        .fav-badge { 
+            position: absolute; top: 15px; left: 15px; 
+            background: var(--primary); color: white; font-weight: 800; 
+            padding: 6px 12px; border-radius: 8px; font-size: 0.75rem; 
+            text-transform: uppercase; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .fav-info { padding: 1.5rem; position: relative; }
+        .fav-title { font-size: 1.3rem; margin-bottom: 5px; color: var(--text-main); }
+        .fav-price { color: var(--primary); font-weight: 800; font-size: 1.2rem; display: block; margin-top: 5px; }
+        .fav-icon {
+            position: absolute; right: 20px; bottom: 20px;
+            background: #f3f4f6; width: 35px; height: 35px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: var(--text-main); transition: 0.3s;
+        }
+        .fav-card:hover .fav-icon { background: var(--secondary); color: white; }
+
+        /* --- CARTA (MENU GRID - CONFIGURACIÓN 2 y 5) --- */
+        .menu-section { padding: 4rem 0; background: var(--bg-body); }
+        .section-title { font-size: 2.5rem; margin-bottom: 0.5rem; text-align: center; color: var(--text-main); }
+        .section-subtitle { color: var(--text-muted); text-align: center; margin-bottom: 3rem; font-size: 1rem; }
+
+        .filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 3rem; flex-wrap: wrap; }
+        .filter-btn {
+            background: white; border: 1px solid var(--secondary); color: var(--secondary);
+            padding: 0.6rem 1.8rem; border-radius: 50px; font-weight: 600; font-size: 0.95rem;
+            transition: 0.2s; cursor: pointer;
+        }
+        .filter-btn:hover, .filter-btn.active { background: var(--secondary); color: white; box-shadow: 0 4px 15px rgba(46, 196, 182, 0.3); }
+
+        /* --- GRID LÓGICA --- */
+        .menu-grid {
+            display: grid;
+            gap: 15px;
+            /* MÓVIL: 2 COLUMNAS POR DEFECTO */
+            grid-template-columns: repeat(2, 1fr); 
+        }
+
+        /* LAPTOP/DESKTOP: 5 COLUMNAS */
+        @media (min-width: 1024px) {
+            .menu-grid {
+                grid-template-columns: repeat(5, 1fr); 
+                gap: 25px;
+            }
+        }
+        
+        .menu-card {
+            background: var(--bg-card); border-radius: var(--radius);
+            overflow: hidden; border: 1px solid #eee;
+            box-shadow: var(--shadow);
+            display: flex; flex-direction: column; cursor: pointer; transition: var(--transition);
+        }
+        .menu-card:hover { border-color: var(--secondary); transform: translateY(-5px); }
+        
+        .menu-img-small { width: 100%; height: 160px; object-fit: cover; transition: 0.5s; background-color: #f0f0f0; }
+        .menu-card:hover .menu-img-small { transform: scale(1.05); }
+        
+        .menu-content { padding: 1rem; flex-grow: 1; display: flex; flex-direction: column; }
+        /* Ajuste de fuente para que quepa bien en 2 columnas en móvil */
+        .menu-title { font-weight: 700; margin-bottom: 0.3rem; font-size: 1rem; color: var(--text-main); line-height: 1.2; }
+        .menu-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        
+        .menu-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+        .btn-add { 
+            background: #f3f4f6; color: var(--text-main); 
+            width: 35px; height: 35px; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; transition: 0.2s; 
+            font-size: 1rem;
+        }
+        .menu-card:hover .btn-add { background: var(--secondary); color: white; }
+
+        /* --- VIDEO --- */
+        .video-section { padding: 4rem 0; background: white; position: relative; overflow: hidden; }
+        .video-wrapper {
+            position: relative; padding-bottom: 56.25%; height: 0; 
+            border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow); border: 4px solid white;
+        }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+        /* --- CLIENTES --- */
+        .customers { padding: 4rem 0; background: var(--bg-body); }
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px; margin-top: 2rem;
+        }
+        .gallery-item { border-radius: 16px; overflow: hidden; aspect-ratio: 1/1; position: relative; cursor: pointer; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 15px; font-size: 0.85rem; font-weight: 600; color: white;
+            opacity: 0; transition: 0.3s;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* --- FOOTER --- */
+        footer { background: white; padding: 4rem 0 6rem; text-align: center; border-top: 1px solid #eee; }
+        .social-links { display: flex; justify-content: center; gap: 1.5rem; margin: 2rem 0; }
+        .social-btn {
+            width: 45px; height: 45px; border-radius: 50%;
+            background: #f3f4f6; color: var(--text-main); display: flex; align-items: center; justify-content: center;
+            text-decoration: none; transition: 0.3s; font-size: 1.2rem;
+        }
+        .social-btn:hover { background: var(--primary); color: white; transform: translateY(-3px); }
+
+        /* --- BARRA STICKY --- */
+        .bottom-cart-bar {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(150%);
+            width: 95%; max-width: 480px;
+            background: white; padding: 12px 25px;
+            border-radius: 50px;
+            border: 1px solid #eee;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            z-index: 2000;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .bottom-cart-bar.visible { transform: translateX(-50%) translateY(0); }
+        
+        .cart-info { display: flex; flex-direction: column; }
+        .cart-count-text { color: var(--secondary); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+        .cart-total-text { color: var(--text-main); font-size: 1.2rem; font-weight: 800; }
+        
+        .btn-view-cart {
+            background: var(--primary); color: white;
+            padding: 10px 20px; border-radius: 50px;
+            font-weight: 700; font-size: 0.9rem;
+            display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 5px 15px rgba(255, 159, 28, 0.3);
+        }
+
+        /* --- MODAL (Estilo Blanco) --- */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+            z-index: 3000; opacity: 0; pointer-events: none; transition: 0.3s;
+            display: flex; justify-content: center; align-items: flex-end;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        
+        .modal-sheet {
+            background: white; width: 100%; max-width: 550px;
+            height: 90vh; border-radius: 25px 25px 0 0;
+            overflow: hidden; transform: translateY(100%); transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative; display: flex; flex-direction: column;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.1);
+        }
+        .modal-overlay.active .modal-sheet { transform: translateY(0); }
+        
+        .modal-scroll-content { overflow-y: auto; flex-grow: 1; }
+        .modal-header-img { width: 100%; height: 250px; object-fit: cover; }
+        .modal-body { padding: 1.5rem; position: relative; }
+        
+        .modal-close {
+            position: absolute; top: 15px; right: 15px;
+            background: white; color: #333;
+            width: 35px; height: 35px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; cursor: pointer; border: none; z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .opt-group-title { margin-top: 20px; margin-bottom: 10px; font-size: 1rem; font-weight: 700; color: var(--text-main); display: flex; justify-content: space-between; }
+        .opt-group-title small { color: var(--primary); font-size: 0.75rem; background: rgba(255, 159, 28, 0.1); padding: 2px 8px; border-radius: 8px; }
+
+        .sauces-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .sauce-option {
+            background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px;
+            display: flex; align-items: center; gap: 8px; cursor: pointer; transition: 0.2s;
+        }
+        .sauce-option:hover { background: #f3f4f6; }
+        .sauce-option.selected { border-color: var(--secondary); background: rgba(46, 196, 182, 0.08); }
+        .radio-circle { 
+            width: 20px; height: 20px; border-radius: 50%; border: 2px solid #d1d5db; 
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .sauce-option.selected .radio-circle { background: var(--secondary); border-color: var(--secondary); }
+        .sauce-option.selected .radio-circle::after { content: '✔'; font-size: 10px; color: white; }
+
+        .modal-footer-fixed {
+            padding: 15px 20px; background: white; border-top: 1px solid #f0f0f0; 
+            display: flex; align-items: center; gap: 15px;
+        }
+        .qty-control-lg {
+            display: flex; align-items: center; gap: 10px;
+            background: #f3f4f6; padding: 5px; border-radius: 12px; border: 1px solid #e5e7eb;
+        }
+        .qty-btn-lg {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: white; color: var(--text-main);
+            font-size: 1.2rem; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .btn-add-confirm {
+            flex-grow: 1; height: 50px; border-radius: 12px;
+            background: var(--primary); color: white;
+            font-weight: 800; font-size: 1rem;
+            display: flex; justify-content: space-between; padding: 0 20px; align-items: center;
+            box-shadow: 0 5px 15px rgba(255, 159, 28, 0.3);
+        }
+
+        /* --- DRAWER (Blanco) --- */
+        .cart-drawer {
+            position: fixed; top: 0; right: 0; width: 100%; max-width: 400px;
+            height: 100%; background: white; z-index: 4000;
+            transform: translateX(100%); transition: transform 0.3s;
+            display: flex; flex-direction: column; box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+        }
+        .cart-drawer.open { transform: translateX(0); }
+        .cart-header { padding: 20px; background: white; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; }
+        .cart-header h2 { color: var(--text-main); }
+        .cart-body { flex-grow: 1; overflow-y: auto; padding: 20px; background: #f9fafb; }
+        
+        .cart-item {
+            background: white; border-radius: 12px; padding: 15px; margin-bottom: 10px; 
+            border: 1px solid #e5e7eb; position: relative;
+        }
+        
+        .cart-footer { padding: 25px; background: white; border-top: 1px solid #f0f0f0; }
+        .btn-whatsapp {
+            width: 100%; background: #25D366; color: white;
+            padding: 15px; border-radius: 12px; font-weight: 800; font-size: 1.1rem;
+            display: flex; justify-content: center; gap: 10px; align-items: center;
+            box-shadow: 0 5px 15px rgba(37,211,102,0.3); transition: 0.3s;
+        }
+
+        .wsp-float {
+            position: fixed; bottom: 100px; right: 20px;
+            background: #25D366; width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; color: white; box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+            z-index: 1000; text-decoration: none;
+        }
+
+        @media (min-width: 768px) {
+            .hero h1 { font-size: 4.5rem; }
+            .modal-overlay { align-items: center; }
+            .modal-sheet { height: auto; max-height: 80vh; border-radius: 20px; width: 500px; margin: 20px; }
+            .bottom-cart-bar { bottom: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">BRAV<span>ISSIMO</span></a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#inicio" class="nav-link" onclick="toggleMenu()">Inicio</a></li>
+                <li><a href="#favoritos" class="nav-link" onclick="toggleMenu()">Favoritos</a></li>
+                <li><a href="#menu" class="nav-link" onclick="toggleMenu()">La Carta</a></li>
+                <li><a href="#video" class="nav-link" onclick="toggleMenu()">Experiencia</a></li>
+                <li><a href="#clientes" class="nav-link" onclick="toggleMenu()">Clientes</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content reveal">
+            <span class="hero-badge">Artesanal & Premium</span>
+            <h1>Helados que <br><span style="color:var(--primary);">Enamoran</span></h1>
+            <p>Descubre la fusión perfecta entre el café de especialidad y el auténtico gelato italiano.</p>
+            <a href="#menu" class="btn-hero">Ordenar Ahora <i class="fas fa-arrow-right" style="margin-left: 10px;"></i></a>
+        </div>
+    </section>
+
+    <section id="favoritos" class="favorites reveal">
+        <div class="container">
+            <h2 class="section-title">Los Favoritos <i class="fas fa-star highlight"></i></h2>
+            <p class="section-subtitle">Lo más pedido de la semana</p>
+            
+            <div class="fav-scroll">
+                <div class="fav-card" onclick="openProductModal(1)">
+                    <span class="fav-badge">#1 Top Seller</span>
+                    <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?q=80&w=600" class="fav-img">
+                    <div class="fav-info">
+                        <h3 class="fav-title">Copa Bravissimo</h3>
+                        <p style="color:#666; font-size:0.9rem;">3 Bolas premium, fudge casero.</p>
+                        <span class="fav-price">S/ 18.00</span>
+                        <div class="fav-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                </div>
+                
+                <div class="fav-card" onclick="openProductModal(5)">
+                    <span class="fav-badge" style="background: var(--secondary); color:white;">Nuevo</span>
+                    <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=600" class="fav-img">
+                    <div class="fav-info">
+                        <h3 class="fav-title">Capuchino Italiano</h3>
+                        <p style="color:#666; font-size:0.9rem;">Espresso doble con leche texturizada.</p>
+                        <span class="fav-price">S/ 9.50</span>
+                        <div class="fav-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                </div>
+
+                <div class="fav-card" onclick="openProductModal(8)">
+                    <span class="fav-badge" style="background: #FF5E5E;">Oferta</span>
+                    <img src="https://images.unsplash.com/photo-1562243061-204555d3a55d?q=80&w=600" class="fav-img">
+                    <div class="fav-info">
+                        <h3 class="fav-title">Waffles Belgas</h3>
+                        <p style="color:#666; font-size:0.9rem;">Masa artesanal con miel y frutas.</p>
+                        <span class="fav-price">S/ 16.00</span>
+                        <div class="fav-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section reveal">
+        <div class="container">
+            <h2 class="section-title">Nuestra Carta</h2>
+            <p class="section-subtitle">Elige tu categoría favorita</p>
+            
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterMenu('all', this)">Todo</button>
+                <button class="filter-btn" onclick="filterMenu('helado', this)">Helados</button>
+                <button class="filter-btn" onclick="filterMenu('cafe', this)">Cafetería</button>
+                <button class="filter-btn" onclick="filterMenu('postre', this)">Postres</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                </div>
+        </div>
+    </section>
+
+    <section id="video" class="video-section reveal">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 class="section-title">Experiencia Artesanal</h2>
+                <p class="section-subtitle">Mira cómo preparamos tu pedido con pasión</p>
+            </div>
+            <div class="video-wrapper">
+                <iframe 
+                    width="560" height="315" 
+                    src="https://www.youtube.com/embed/n4r8jD87FzU?controls=0&start=15&autoplay=0&mute=1&loop=1&playlist=n4r8jD87FzU" 
+                    title="Bravissimo Video" 
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="clientes" class="customers reveal">
+        <div class="container">
+            <h2 class="section-title">#BravissimoMoments</h2>
+            <p class="section-subtitle">Nuestros clientes disfrutando</p>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1516738901171-8eb4fc2ab429?q=80&w=400"><div class="gallery-overlay">Amigos & Café</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1481931098730-318b6f776db0?q=80&w=400"><div class="gallery-overlay">Tarde de Helados</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=400"><div class="gallery-overlay">Cita Perfecta</div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=400"><div class="gallery-overlay">Espacio Relax</div></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container reveal">
+            <a href="#" class="logo" style="font-size: 2.2rem; margin-bottom: 1rem; display: inline-block;">BRAV<span>ISSIMO</span></a>
+            <div class="social-links">
+                <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <p style="color: #666; font-size: 0.9rem;">&copy; 2026 Bravissimo Heladería. Hecho con ❤️ y Café.</p>
+        </div>
+    </footer>
+
+    <div id="stickyCartBar" class="bottom-cart-bar">
+        <div class="cart-info">
+            <span class="cart-count-text" id="stickyCount">0 ÍTEMS</span>
+            <span class="cart-total-text" id="stickyTotal">S/ 0.00</span>
+        </div>
+        <button class="btn btn-view-cart" onclick="toggleCart()">
+            Ver Carrito <i class="fas fa-shopping-bag"></i>
+        </button>
+    </div>
+
+    <a href="https://wa.me/51989435125" class="wsp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="modal-overlay" id="productModal" onclick="if(event.target === this) closeProductModal()">
+        <div class="modal-sheet">
+            <div class="modal-scroll-content">
+                <button class="modal-close" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+                <img src="" id="mImg" class="modal-header-img">
+                <div class="modal-body">
+                    <h2 id="mTitle" style="font-size: 1.8rem; margin-bottom: 5px; color: var(--text-main);">Nombre</h2>
+                    <p id="mDesc" style="color: #666; margin-bottom: 25px; line-height: 1.5;">Descripción...</p>
+                    <div id="modalOptions"></div>
+                </div>
+            </div>
+            
+            <div class="modal-footer-fixed">
+                <div class="qty-control-lg">
+                    <button class="qty-btn-lg" onclick="updateModalQty(-1)">−</button>
+                    <span id="modalQty" style="font-weight:700; width: 35px; text-align: center; color: var(--text-main); font-size: 1.2rem;">1</span>
+                    <button class="qty-btn-lg" onclick="updateModalQty(1)">+</button>
+                </div>
+                <button class="btn-add-confirm" onclick="addToCart()">
+                    <span>Agregar</span>
+                    <span id="modalTotalPrice">S/ 0.00</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="cartOverlay" style="z-index: 3500;" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h2 style="font-family:'Playfair Display'; color: var(--text-main);">Tu Pedido</h2>
+            <button class="btn" onclick="toggleCart()" style="color:var(--text-main); font-size:1.5rem;"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-body" id="cartItemsContainer">
+        </div>
+        <div class="cart-footer">
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-size:1.3rem; font-weight:800; color:var(--text-main);">
+                <span>Total</span>
+                <span id="cartDrawerTotal">S/ 0.00</span>
+            </div>
+            <button class="btn btn-whatsapp" onclick="checkoutWhatsApp()">
+                <i class="fab fa-whatsapp" style="font-size:1.5rem;"></i> Pedir por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* --- DATOS --- */
+        const products = [
+            { id: 1, name: "Copa Bravissimo", price: 18.00, cat: "helado", desc: "3 Bolas a elección, fudge, grageas y barquillo.", img: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?q=80&w=600" },
+            { id: 2, name: "Cono Doble", price: 12.00, cat: "helado", desc: "Dos sabores artesanales en cono waffleado.", img: "https://images.unsplash.com/photo-1580915411954-282cb1b0d780?q=80&w=600" },
+            { id: 3, name: "Cono Simple", price: 7.00, cat: "helado", desc: "Un sabor de nuestra vitrina premium.", img: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?q=80&w=600" },
+            { id: 4, name: "Litro Artesanal", price: 35.00, cat: "helado", desc: "Para llevar a casa. Hasta 3 sabores.", img: "https://images.unsplash.com/photo-1560008581-09826d1de69e?q=80&w=600" },
+            { id: 5, name: "Capuchino", price: 9.50, cat: "cafe", desc: "Espresso y leche cremada texturizada.", img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=600" },
+            { id: 6, name: "Frappuccino Moca", price: 14.00, cat: "cafe", desc: "Café helado, chocolate y crema chantilly.", img: "https://images.unsplash.com/photo-1572355088236-40742d4f2918?q=80&w=600" },
+            { id: 7, name: "Americano", price: 7.00, cat: "cafe", desc: "Espresso doble diluido en agua caliente.", img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=600" },
+            { id: 8, name: "Waffles Belgas", price: 16.00, cat: "postre", desc: "Con miel, frutas y una bola de helado.", img: "https://images.unsplash.com/photo-1562243061-204555d3a55d?q=80&w=600" },
+            { id: 9, name: "Brownie con Helado", price: 12.00, cat: "postre", desc: "Brownie caliente con helado de vainilla.", img: "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?q=80&w=600" },
+            { id: 10, name: "Cheesecake Frutos", price: 10.00, cat: "postre", desc: "Queso crema suave y jalea de fresa.", img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=600" }
+        ];
+
+        const toppingsData = [
+            { name: "Fudge", price: 0 }, { name: "Grageas", price: 0 }, { name: "Jalea Fresa", price: 0 },
+            { name: "Lentejitas", price: 1.5 }, { name: "Gomitas", price: 1.5 }
+        ];
+        const milkData = [
+            { name: "Leche Entera", price: 0 }, { name: "Leche Deslactosada", price: 0 },
+            { name: "Leche de Almendras", price: 3.0 }, { name: "Leche de Soya", price: 2.0 }
+        ];
+
+        let cart = [];
+        let currentProduct = null;
+        let tempQty = 1;
+        let tempModifiers = [];
+        let tempVariant = null;
+
+        /* --- ANIMACIONES (INTERSECTION OBSERVER) --- */
+        // Esto hace que la animación funcione al bajar Y al subir
+        const observerOptions = {
+            threshold: 0.15 // Se activa cuando el 15% del elemento es visible
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Si entra en pantalla, añade 'active'
+                    entry.target.classList.add('active');
+                } else {
+                    // Si sale de pantalla, quita 'active' (para que se anime de nuevo al volver)
+                    entry.target.classList.remove('active');
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu('all');
+            
+            // Activar observador en elementos existentes
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+
+        function toggleMenu() { document.getElementById('navMenu').classList.toggle('open'); }
+
+        function renderMenu(filter, btn) {
+            if(btn) { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+            
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+            
+            const items = filter === 'all' ? products : products.filter(p => p.cat === filter);
+            
+            items.forEach(p => {
+                // Creamos el elemento HTML
+                const card = document.createElement('div');
+                card.className = 'menu-card reveal'; // Añadimos clase reveal para animación
+                card.onclick = () => openProductModal(p.id);
+                card.innerHTML = `
+                    <img src="${p.img}" class="menu-img-small">
+                    <div class="menu-content">
+                        <div class="menu-title">${p.name}</div>
+                        <p class="menu-desc">${p.desc}</p>
+                        <div class="menu-footer">
+                            <span style="color:var(--secondary); font-weight:800; font-size:1.1rem;">S/ ${p.price.toFixed(2)}</span>
+                            <div class="btn-add"><i class="fas fa-plus"></i></div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+                
+                // IMPORTANTE: Observar el nuevo elemento para que se anime
+                observer.observe(card);
+            });
+        }
+
+        function filterMenu(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderMenu(cat);
+        }
+
+        /* --- MODAL --- */
+        function openProductModal(id) {
+            currentProduct = products.find(p => p.id === id);
+            tempQty = 1; tempModifiers = []; tempVariant = null;
+
+            document.getElementById('mImg').src = currentProduct.img;
+            document.getElementById('mTitle').innerText = currentProduct.name;
+            document.getElementById('mDesc').innerText = currentProduct.desc;
+            document.getElementById('modalQty').innerText = 1;
+
+            const optsContainer = document.getElementById('modalOptions');
+            optsContainer.innerHTML = '';
+
+            if(currentProduct.cat === 'helado' || currentProduct.cat === 'postre') {
+                optsContainer.innerHTML += `
+                    <div class="opt-group-title">Elige tus Toppings <small>Max 3</small></div>
+                    <div class="sauces-grid" id="toppingsGrid">
+                        ${toppingsData.map(t => `
+                            <div class="sauce-option" onclick="toggleTopping(this, '${t.name}', ${t.price})">
+                                <div class="radio-circle"></div>
+                                <span>${t.name} ${t.price > 0 ? `<small style='color:var(--primary)'>(+S/${t.price})</small>` : ''}</span>
+                            </div>
+                        `).join('')}
+                    </div>`;
+            }
+
+            if(currentProduct.cat === 'cafe') {
+                tempVariant = milkData[0];
+                optsContainer.innerHTML += `
+                    <div class="opt-group-title">Tipo de Leche</div>
+                    <div style="display:flex; flex-direction:column; gap:10px;">
+                        ${milkData.map(m => `
+                            <div class="sauce-option ${m.name === tempVariant.name ? 'selected' : ''}" onclick="selectMilk(this, '${m.name}', ${m.price})">
+                                <div class="radio-circle"></div>
+                                <span>${m.name} ${m.price > 0 ? `<small style='color:var(--primary)'>(+S/${m.price})</small>` : ''}</span>
+                            </div>
+                        `).join('')}
+                    </div>`;
+            }
+            updateModalTotal();
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function closeProductModal() { document.getElementById('productModal').classList.remove('active'); }
+
+        function updateModalQty(change) {
+            if(tempQty + change >= 1) {
+                tempQty += change;
+                document.getElementById('modalQty').innerText = tempQty;
+                updateModalTotal();
+            }
+        }
+
+        function toggleTopping(el, name, price) {
+            const exists = tempModifiers.find(t => t.name === name);
+            if(exists) {
+                tempModifiers = tempModifiers.filter(t => t.name !== name);
+                el.classList.remove('selected');
+            } else {
+                if(tempModifiers.length < 3) {
+                    tempModifiers.push({ name, price });
+                    el.classList.add('selected');
+                }
+            }
+            updateModalTotal();
+        }
+
+        function selectMilk(el, name, price) {
+            tempVariant = { name, price };
+            const siblings = el.parentElement.children;
+            for(let sib of siblings) sib.classList.remove('selected');
+            el.classList.add('selected');
+            updateModalTotal();
+        }
+
+        function updateModalTotal() {
+            let unitPrice = currentProduct.price;
+            if(tempVariant) unitPrice += tempVariant.price;
+            tempModifiers.forEach(m => unitPrice += m.price);
+            const total = unitPrice * tempQty;
+            document.getElementById('modalTotalPrice').innerText = `S/ ${total.toFixed(2)}`;
+        }
+
+        /* --- CARRITO --- */
+        function addToCart() {
+            const item = {
+                id: Date.now(), product: currentProduct, qty: tempQty,
+                variant: tempVariant, modifiers: [...tempModifiers],
+                subtotal: calculateItemTotal()
+            };
+            cart.push(item);
+            updateCartUI();
+            closeProductModal();
+            document.getElementById('stickyCartBar').classList.add('visible');
+        }
+
+        function calculateItemTotal() {
+            let unit = currentProduct.price;
+            if(tempVariant) unit += tempVariant.price;
+            tempModifiers.forEach(m => unit += m.price);
+            return unit * tempQty;
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const totalDisplay = document.getElementById('cartDrawerTotal');
+            const stickyCount = document.getElementById('stickyCount');
+            const stickyTotal = document.getElementById('stickyTotal');
+
+            if(cart.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:3rem; color:#999;"><i class="fas fa-ice-cream" style="font-size:3rem; margin-bottom:1rem; opacity:0.3;"></i><br>Tu carrito está esperando algo delicioso.</div>';
+                totalDisplay.innerText = 'S/ 0.00';
+                stickyCount.innerText = '0 ÍTEMS';
+                stickyTotal.innerText = 'S/ 0.00';
+                document.getElementById('stickyCartBar').classList.remove('visible');
+                return;
+            }
+
+            container.innerHTML = '';
+            let grandTotal = 0;
+            let totalQty = 0;
+
+            cart.forEach((item, index) => {
+                grandTotal += item.subtotal;
+                totalQty += item.qty;
+                let detailsHTML = '';
+                if(item.variant) detailsHTML += `<div><small style="color:#888">• ${item.variant.name}</small></div>`;
+                if(item.modifiers.length > 0) detailsHTML += `<div><small style="color:#888">• Extras: ${item.modifiers.map(m => m.name).join(', ')}</small></div>`;
+
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:5px;">
+                            <h4 style="color:var(--text-main); font-size:1rem;">${item.product.name}</h4>
+                            <span style="color:var(--primary); font-weight:700;">S/ ${item.subtotal.toFixed(2)}</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+                            <div><span style="background:#f3f4f6; color:#333; padding:2px 8px; border-radius:5px; font-size:0.8rem; margin-right:5px;">x${item.qty}</span>${detailsHTML}</div>
+                            <button onclick="removeCartItem(${index})" style="background:none; border:none; color:#ff4444; cursor:pointer;"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>`;
+            });
+
+            totalDisplay.innerText = `S/ ${grandTotal.toFixed(2)}`;
+            stickyCount.innerText = `${totalQty} ÍTEMS`;
+            stickyTotal.innerText = `S/ ${grandTotal.toFixed(2)}`;
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            drawer.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+        function checkoutWhatsApp() {
+            if(cart.length === 0) return;
+            const phone = "51989435125";
+            let msg = "👋 ¡Hola Bravissimo! Me gustaría hacer este pedido:%0A%0A";
+            let grandTotal = 0;
+            cart.forEach(item => {
+                msg += `🍧 *${item.qty}x ${item.product.name}* (S/ ${item.subtotal.toFixed(2)})%0A`;
+                if(item.variant) msg += `   ↳ _${item.variant.name}_%0A`;
+                if(item.modifiers.length > 0) msg += `   ↳ _Extras: ${item.modifiers.map(m => m.name).join(', ')}_%0A`;
+                msg += `%0A`;
+                grandTotal += item.subtotal;
+            });
+            msg += `➖➖➖➖➖➖➖➖%0A💰 *TOTAL A PAGAR: S/ ${grandTotal.toFixed(2)}*`;
+            window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
